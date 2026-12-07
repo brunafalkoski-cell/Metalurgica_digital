@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a30">
+  <meta name="description" content="IHM Metalúrgica Digital — monitoramento de células robotizadas, ordens de serviço e comunicados operacionais.">
+  <title>Metalúrgica Digital | IHM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-main">
+      <a class="brand" href="#monitoramento" aria-label="Metalúrgica Digital — início">
+        <span class="brand-mark" aria-hidden="true">▦</span>
+        <span><strong>METALÚRGICA DIGITAL <small>IHM v2.4</small></strong><small class="brand-subtitle">Planta Industrial • Células Robotizadas &amp; Estamparia</small></span>
+      </a>
+      <div class="header-tools">
+        <span class="online-pill"><i></i> IoT Online</span>
+        <button class="mode-button active" type="button" aria-pressed="true">⚒ Modo Técnico (Tablet)</button>
+        <button class="mode-button" type="button" aria-pressed="false">⌁ Modo Engenheiro (Gestão)</button>
+        <span class="shift-pill">◷ Turno B2 • 20:44</span>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#monitoramento" data-view="monitoramento" class="nav-link active">▦ 1. Monitoramento &amp; Alertas <b class="nav-count">4</b></a>
+      <a href="#detalhe" data-view="detalhe" class="nav-link">⚙ 2. Detalhe do Robô / Ativo</a>
+      <a href="#ordens" data-view="ordens" class="nav-link">▤ 3. Ordem de Serviço (OS) <b class="nav-count">1</b></a>
+      <a href="#comunicados" data-view="comunicados" class="nav-link">⚑ 4. Comunicados &amp; Decisões</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <aside class="persona-banner">
+      <span class="persona-icon" aria-hidden="true">⚒</span>
+      <div><strong>Visão: Técnico de Manutenção (Tablet / Chão de Fábrica)</strong><p>Controles ampliados para toque (touch-friendly), alertas críticos em destaque e acesso direto à Ordem de Serviço.</p></div>
+      <span class="restricted">♙ Dados Restritos da Planta</span>
+    </aside>
+
+    <section id="view-monitoramento" class="view active" aria-labelledby="monitor-title">
+      <div class="section-heading"><div><h1 id="monitor-title">Monitoramento da Linha de Produção</h1><p>Telemetria atualizada via sensores IoT (Simulação Client-Side)</p></div></div>
+      <article class="critical-alert">
+        <span class="alert-symbol">!</span><div class="alert-copy"><strong>ALERTA CRÍTICO: MANUTENÇÃO IMEDIATA</strong><h2>Robô Solda Ponto KUKA KR-210 (R-01) — Solda Ponto</h2><p>Temperatura do transformador acima do limite operacional. Verifique a célula e registre uma OS.</p></div>
+        <div class="alert-actions"><button class="outline-danger" type="button" data-open-asset="R-01">⌕ Inspecionar Robô</button><button class="danger-button" type="button" data-open-os="R-01">＋ Abrir OS Urgente</button></div>
+      </article>
+      <div class="metric-grid" aria-label="Indicadores resumidos">
+        <article class="metric-card"><div class="metric-top"><span>OEE GLOBAL DA PLANTA</span><span class="metric-icon blue">▥</span></div><strong>78,4 <small>%</small></strong><p><span class="positive">▲ 4,2%</span> Eficiência global da planta</p></article>
+        <article class="metric-card"><div class="metric-top"><span>ATIVOS OPERACIONAIS (OK)</span><span class="metric-icon green">✓</span></div><strong id="ok-count">0 <small>Ativos</small></strong><p>Em plena operação</p></article>
+        <article class="metric-card"><div class="metric-top"><span>ATIVOS EM ATENÇÃO</span><span class="metric-icon amber">⚠</span></div><strong id="attention-count">0 <small>Máquinas</small></strong><p>Requerem monitoramento</p></article>
+        <article class="metric-card"><div class="metric-top"><span>FALHAS CRÍTICAS</span><span class="metric-icon red">!</span></div><strong id="failure-count">0 <small>Falhas</small></strong><p>Parada ou intervenção necessária</p></article>
+      </div>
+      <div class="filter-panel">
+        <div class="filter-title"><strong>⌕ BUSCAR ATIVO / CÓDIGO</strong><span>SETOR DA PLANTA</span></div>
+        <div class="filter-controls"><label class="search-field"><span class="sr-only">Buscar por código ou nome</span><span>⌕</span><input id="search-assets" type="search" placeholder="Ex: R-01, KUKA, Solda Ponto..."></label><label class="select-field"><span class="sr-only">Filtrar setor</span><select id="sector-filter"><option value="">Todos os Setores (6)</option><option>Solda Ponto</option><option>Solda MIG</option><option>Estamparia</option><option>Cabine de Pintura</option></select></label><button id="clear-filters" class="light-button" type="button">↻ Limpar Filtros</button></div>
+        <div class="status-filters"><span>ESTADO:</span><button class="filter-chip selected" data-status="" type="button">Todos</button><button class="filter-chip" data-status="Ok" type="button"><i class="dot green-dot"></i> Ok (Normal)</button><button class="filter-chip" data-status="Atenção" type="button"><i class="dot amber-dot"></i> Atenção</button><button class="filter-chip" data-status="Falha" type="button"><i class="dot red-dot"></i> Falha Crítica</button></div>
+      </div>
+      <div id="asset-grid" class="asset-grid" aria-live="polite"></div>
+      <div id="empty-assets" class="empty-state" hidden><strong>Nenhum ativo encontrado</strong><p>Não há equipamentos que correspondam aos filtros selecionados.</p><button class="primary-button" id="empty-reset" type="button">Redefinir filtros</button></div>
+    </section>
+
+    <section id="view-detalhe" class="view" aria-labelledby="detail-title">
+      <div class="detail-toolbar"><button class="back-button" type="button" data-go="monitoramento">← Voltar ao Monitoramento</button><label> TROCAR ATIVO: <select id="detail-asset-select" aria-label="Selecionar equipamento"></select></label></div>
+      <article class="asset-hero panel"><div class="robot-icon" aria-hidden="true">⌘</div><div class="asset-hero-copy"><div class="asset-kickers"><span class="code-tag" id="detail-code">R-01</span><span class="status-badge failure" id="detail-status">FALHA</span><span class="sector-tag" id="detail-sector">Setor: Solda Ponto</span></div><h1 id="detail-title">Robô Solda Ponto KUKA KR-210</h1><p id="detail-description">Célula principal de ponteamento estrutural do chassi — Linha Automotiva A.</p></div><button class="primary-button" type="button" id="detail-open-os">Abrir Ordem de Serviço para este Ativo</button></article>
+      <div class="telemetry-grid" id="telemetry-grid"></div>
+      <div class="detail-columns">
+        <article class="panel detail-panel"><h2>▤ Especificações Técnicas do Equipamento</h2><div class="table-wrap"><table><thead><tr><th>PARÂMETRO TÉCNICO</th><th>ESPECIFICAÇÃO</th></tr></thead><tbody id="spec-table"></tbody></table></div></article>
+        <article class="panel detail-panel"><h2>◷ Histórico de Alertas e Telemetria IoT</h2><div id="event-list" class="event-list"></div></article>
+      </div>
+    </section>
+
+    <section id="view-ordens" class="view" aria-labelledby="orders-title">
+      <div class="section-heading"><div><h1 id="orders-title">Abertura e Gestão de Ordem de Serviço (OS)</h1><p>Registre ocorrências de manutenção corretiva ou preventiva com validação de dados e salvamento de rascunho local.</p></div></div>
+      <div class="orders-layout">
+        <article class="panel form-panel"><h2>▤ Nova Ordem de Serviço</h2><form id="os-form" novalidate>
+          <label class="form-label" for="os-asset">Equipamento / Robô Alvo <em>*</em></label><select id="os-asset" required><option value="">Selecione o equipamento...</option></select><small class="field-error" data-error="os-asset"></small>
+          <div class="form-two"><div><label class="form-label" for="os-priority">Nível de Prioridade <em>*</em></label><select id="os-priority" required><option value="">Selecione a prioridade...</option><option>Crítica (Linha Parada)</option><option>Alta</option><option>Média</option><option>Baixa</option></select><small class="field-error" data-error="os-priority"></small></div><div><label class="form-label" for="os-requester">Nome / Matrícula do Solicitante <em>*</em></label><input id="os-requester" required placeholder="Ex: Carlos Silva (Mat. 4092)"><small class="field-error" data-error="os-requester"></small></div></div>
+          <div class="form-two"><div><label class="form-label" for="os-email">E-mail Corporativo <em>*</em></label><input id="os-email" type="email" required placeholder="tecnico@metalurgica.com.br"><small class="field-error" data-error="os-email"></small></div><div><label class="form-label" for="os-phone">Telefone / Celular de Turno <em>*</em></label><input id="os-phone" type="tel" required placeholder="(49) 99988-7766"><small class="field-error" data-error="os-phone"></small></div></div>
+          <label class="form-label" for="os-diagnosis">Diagnóstico Inicial / Sintoma Observado <em>*</em></label><textarea id="os-diagnosis" rows="4" required minlength="15" placeholder="Descreva o código de alarme na IHM, ruído anormal, temperatura medida ou peça danificada (mínimo 15 caracteres)..."></textarea><small class="field-error" data-error="os-diagnosis"></small>
+          <div class="form-actions"><button class="light-button save-button" type="button" id="save-draft">▣ Salvar Rascunho Local</button><button class="light-button" type="reset">▤ Limpar</button><button class="primary-button submit-button" type="submit">➤ Emitir Ordem de Serviço</button></div><p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form></article>
+        <aside class="panel active-orders"><div class="panel-heading"><h2>▤ Ordens de Serviço Ativas</h2><span id="os-count" class="count-pill">1 ativa(s)</span></div><div id="os-list" class="os-list"></div></aside>
+      </div>
+    </section>
+
+    <section id="view-comunicados" class="view" aria-labelledby="notices-title">
+      <div class="section-heading"><div><h1 id="notices-title">Mural de Comunicados &amp; Decisões Operacionais</h1><p>Canal oficial entre Engenharia de Produção e Equipe de Manutenção do chão de fábrica.</p></div></div>
+      <div class="notices-layout">
+        <article class="panel notice-form"><h2>▧ Registrar Decisão / Comunicado</h2><form id="notice-form" novalidate><label class="form-label" for="notice-title">Título da Diretriz <em>*</em></label><input id="notice-title" required placeholder="Ex: Redirecionamento de lote para Célula R-02"><div class="form-two"><div><label class="form-label" for="notice-category">Categoria</label><select id="notice-category"><option>Decisão de Engenharia</option><option>Segurança / NR-12</option><option>Passagem de Turno</option></select></div><div><label class="form-label" for="notice-author">Responsável <em>*</em></label><input id="notice-author" required placeholder="Eng. Rodrigo M."></div></div><label class="form-label" for="notice-body">Instrução Operacional <em>*</em></label><textarea id="notice-body" rows="4" required placeholder="Detalhe o procedimento para os operadores e técnicos de manutenção..."></textarea><button class="dark-button" type="submit">◉ Publicar no Mural da Planta</button><p id="notice-feedback" class="form-feedback" role="status"></p></form></article>
+        <div id="notice-list" class="notice-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer">METALÚRGICA DIGITAL • IHM v2.4 <span>Interface demonstrativa — dados locais, sem conexão física com sensores ou PLC.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
